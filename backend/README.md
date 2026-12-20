@@ -1,8 +1,8 @@
 # Backend (Planned, Optional)
 
-This folder is a placeholder for an optional serverless backend (Firebase Cloud Functions + Firestore) as described in the Game Design Document.
+**Scope:** placeholder for the optional serverless backend (Firebase Cloud Functions + Firestore) — not implemented; gameplay is local-first and does not require it.
 
-**Status:** planned — not implemented. Gameplay is local-first and does not require this backend.
+This folder is a placeholder for an optional serverless backend (Firebase Cloud Functions + Firestore) as described in the Game Design Document.
 
 ## Planned scope
 

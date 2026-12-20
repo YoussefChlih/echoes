@@ -5,7 +5,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from echoes_core.content import load_city_pack, validate_pack
+from echoes_core.content import load_city_pack, resolve_pack_dir, validate_pack
 from echoes_core.progress import ProgressError
 from echoes_core.save import load_state, save_state
 from echoes_core.session import GameSession
@@ -15,8 +15,8 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _load_session(pack_dir: str, save_path: str) -> tuple[GameSession, Path]:
-    pack = load_city_pack(pack_dir)
+def _load_session(pack_dir: str | None, save_path: str) -> tuple[GameSession, Path]:
+    pack = load_city_pack(resolve_pack_dir(pack_dir))
     errors = validate_pack(pack)
     if errors:
         raise SystemExit("Content invalid:\n" + "\n".join(errors))
@@ -102,7 +102,7 @@ def cmd_reset(args) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Echoes of Yesterday local CLI")
-    p.add_argument("--pack", default="content/city-packs/pilot-city")
+    p.add_argument("--pack", default=None, help="City pack directory (defaults to the bundled pilot pack)")
     p.add_argument("--save", default=".local/save.json")
     sub = p.add_subparsers(dest="cmd", required=True)
 

@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from echoes_core.content import load_city_pack, parse_echoes, parse_locations, validate_pack
+from echoes_core.content import load_city_pack, parse_echoes, parse_locations, resolve_pack_dir, validate_pack
 from echoes_core.models import PlayerState, Tone
 from echoes_core.progress import ProgressService
 
 
 def run_demo() -> None:
-    pack = load_city_pack("content/city-packs/pilot-city")
+    pack = load_city_pack(resolve_pack_dir())
     errors = validate_pack(pack)
     if errors:
         raise SystemExit("Content invalid:\n" + "\n".join(errors))

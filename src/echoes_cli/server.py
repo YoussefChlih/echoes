@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from echoes_core.content import load_city_pack, validate_pack
+from echoes_core.content import load_city_pack, resolve_pack_dir, validate_pack
 from echoes_core.progress import ProgressError
 from echoes_core.save import load_state, save_state
 from echoes_core.session import GameSession
@@ -32,8 +32,8 @@ def _bytes(handler: BaseHTTPRequestHandler, status: int, body: bytes, content_ty
     handler.wfile.write(body)
 
 
-def build_handler(pack_dir: str, save_path: str):
-    pack = load_city_pack(pack_dir)
+def build_handler(pack_dir: str | None, save_path: str):
+    pack = load_city_pack(resolve_pack_dir(pack_dir))
     errors = validate_pack(pack)
     if errors:
         raise SystemExit("Invalid content: " + "; ".join(errors))
@@ -161,7 +161,7 @@ def build_handler(pack_dir: str, save_path: str):
     return Handler
 
 
-def run_server(host: str = "127.0.0.1", port: int = 8765, pack_dir: str = "content/city-packs/pilot-city", save_path: str = ".local/save.json"):
+def run_server(host: str = "127.0.0.1", port: int = 8765, pack_dir: str | None = None, save_path: str = ".local/save.json"):
     handler = build_handler(pack_dir, save_path)
     server = ThreadingHTTPServer((host, port), handler)
     print(f"Echoes local server running at http://{host}:{port}")
@@ -178,7 +178,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description="Run local Echoes prototype web server")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
-    p.add_argument("--pack", default="content/city-packs/pilot-city")
+    p.add_argument("--pack", default=None, help="City pack directory (defaults to the bundled pilot pack)")
     p.add_argument("--save", default=".local/save.json")
     args = p.parse_args()
     run_server(host=args.host, port=args.port, pack_dir=args.pack, save_path=args.save)

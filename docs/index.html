@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Echoes of Yesterday — A location-based narrative mystery</title>
+  <meta name="description" content="A location-based narrative mystery where your city holds someone else's memories. Playable open-source Python CLI and browser prototype; Unity mobile client next." />
+  <meta property="og:title" content="Echoes of Yesterday" />
+  <meta property="og:description" content="A location-based narrative mystery where your city holds someone else's memories." />
+  <meta property="og:image" content="social_preview.png" />
+  <style>
+    :root {
+      --bg: #12100e;
+      --bg-soft: #1b1714;
+      --panel: #221d19;
+      --line: #4a4038;
+      --amber: #d6a04a;
+      --amber-dim: #966e3c;
+      --text: #ebe1d2;
+      --muted: #a5988a;
+      --green: #88c888;
+      --blue: #80aee0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 520px at 85% -10%, rgba(110, 78, 34, 0.35), transparent 65%),
+        radial-gradient(800px 420px at 10% 15%, rgba(70, 48, 22, 0.25), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+    header.site {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(74, 64, 56, 0.5);
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--amber);
+      letter-spacing: 0.1px;
+    }
+    nav a { margin-left: 18px; color: var(--muted); font-size: 14px; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 64px 0 32px; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 42px; align-items: center; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--amber-dim);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5.4vw, 62px);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      color: var(--amber);
+      letter-spacing: -0.5px;
+    }
+    .lead { font-size: 19px; color: var(--text); margin: 0 0 14px; }
+    .sub { color: var(--muted); font-size: 16px; margin: 0 0 26px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid var(--amber-dim);
+      color: var(--text);
+      background: #2a231d;
+    }
+    .btn.primary { background: var(--amber); color: #1c150d; border-color: var(--amber); }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .hero-art {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+      transform: rotate(0.6deg);
+    }
+    .hero-art img { display: block; width: 100%; height: auto; }
+    section { padding: 46px 0; border-top: 1px solid rgba(74, 64, 56, 0.4); }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      font-size: 29px;
+      margin: 0 0 8px;
+    }
+    .section-sub { color: var(--muted); margin: 0 0 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: start; }
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(74, 64, 56, 0.75);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    pre {
+      margin: 0;
+      padding: 18px;
+      border-radius: 12px;
+      background: #161311;
+      border: 1px solid #3a312a;
+      overflow-x: auto;
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .cmd { color: var(--amber); }
+    .out { color: var(--muted); }
+    .ok { color: var(--green); }
+    .note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    code.inline {
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.92em;
+      background: #171411;
+      border: 1px solid #3a312a;
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: var(--text);
+    }
+    .gif {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { background: var(--panel); border: 1px solid rgba(74, 64, 56, 0.7); border-radius: 14px; padding: 20px; }
+    .feature h3 { margin: 0 0 6px; font-size: 16px; color: var(--amber); }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+    .gallery figure { margin: 0; }
+    .gallery img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); }
+    .gallery figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; text-align: center; }
+    .status-list { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 26px; }
+    .status-list li { padding: 5px 0; color: var(--muted); break-inside: avoid; }
+    .status-list li.done { color: var(--text); }
+    .status-list li.done::before { content: "✓ "; color: var(--green); }
+    .status-list li.todo::before { content: "○ "; color: var(--amber-dim); }
+    footer { padding: 34px 0 46px; color: var(--muted); font-size: 13.5px; border-top: 1px solid rgba(74, 64, 56, 0.4); }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--amber); }
+    @media (max-width: 840px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; }
+      .features, .gallery { grid-template-columns: 1fr 1fr; }
+      .status-list { columns: 1; }
+    }
+    @media (max-width: 560px) {
+      .features, .gallery { grid-template-columns: 1fr; }
+      .hero { padding-top: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="#">Echoes of Yesterday</a>
+      <nav>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#features">Features</a>
+        <a href="#contributing">Contributing</a>
+        <a href="https://github.com/ambujbansal/echoes">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="border-top:0; padding-bottom: 18px;">
+        <div>
+          <div class="eyebrow">Open source · Playable Python prototype</div>
+          <h1>Echoes of Yesterday</h1>
+          <p class="lead">A location-based narrative mystery where your city holds someone else's memories.</p>
+          <p class="sub">
+            You inherit an old phone that still receives messages from 1998 — echoes from a woman named Mara,
+            tied to real places around you. Visit the place to unlock the memory, or solve it through deduction.
+            Comfort, confront, or silence: every response shapes how the story ends.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#quickstart">Try it in 3 commands</a>
+            <a class="btn" href="https://github.com/ambujbansal/echoes/releases/latest">Download release</a>
+            <a class="btn" href="https://github.com/ambujbansal/echoes">View on GitHub</a>
+          </div>
+          <p class="note">Python 3.10+ · no dependencies · 13 tests · Unity 2022 LTS mobile client planned</p>
+        </div>
+        <div class="hero-art">
+          <img src="social_preview.png" alt="Echoes of Yesterday banner with mobile wireframes" />
+        </div>
+      </section>
+
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <p class="section-sub">Clone, run, and see the pilot city state in one command. On macOS or Linux, use <code class="inline">python3</code> instead of <code class="inline">py</code>.</p>
+        <div class="grid-2">
+          <div class="card">
+            <pre><span class="cmd">git clone https://github.com/ambujbansal/echoes.git</span>
+<span class="cmd">cd echoes</span>
+<span class="cmd">py play.py list</span>
+
+<span class="out">[ ] 01 echo_001 - The Broken Clock (available)
+[~] 02 echo_002 - Cinema Lights (locked_time)
+[~] 03 echo_003 - Bridge Steps (locked_time)
+[~] 04 echo_004 - The Last Train (locked_time)
+[~] 05 echo_005 - The Bench (locked_time)
+---
+tokens=0 completed=0 ending=preservation</span></pre>
+            <p class="note">Then play: <code class="inline">py play.py open echo_001</code> → <code class="inline">visit echo_001</code> → <code class="inline">respond echo_001 comfort</code></p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px; color: var(--amber);">Browser prototype</h3>
+            <pre><span class="cmd">py serve.py --port 8765</span>
+<span class="out"># open http://127.0.0.1:8765</span></pre>
+            <h3 style="margin:18px 0 8px; color: var(--amber);">Install as commands</h3>
+            <pre><span class="cmd">py -m pip install -e .</span>
+<span class="cmd">echoes list</span>
+<span class="cmd">echoes-serve --port 8765</span></pre>
+            <p class="note">Wheels and source archives are available on the <a href="https://github.com/ambujbansal/echoes/releases/latest">latest release</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="walkthrough">
+        <h2>See the loop in 17 seconds</h2>
+        <p class="section-sub">Visit a location, unlock the memory, respond with comfort, and watch the ending tendency shift.</p>
+        <img class="gif" src="demo_walkthrough.gif" alt="Animated terminal walkthrough showing echo_001 being visited, unlocked, answered with comfort, and ending tendency changing from preservation to reconciliation." />
+      </section>
+
+      <section id="features">
+        <h2>What works today</h2>
+        <p class="section-sub">Engine-agnostic rules, content-driven pilot slice, and two playable interfaces.</p>
+        <div class="features">
+          <div class="feature">
+            <h3>Playable pilot slice</h3>
+            <p>Five sample echoes with real-world-style locations, previews, memory text, and three response tones.</p>
+          </div>
+          <div class="feature">
+            <h3>Two unlock paths</h3>
+            <p>Visit a place within the GPS radius for the full memory and a token, or unlock via deduction without a token.</p>
+          </div>
+          <div class="feature">
+            <h3>Endings driven by tone</h3>
+            <p>Comfort, confront, or silence is recorded every day and steers ending tendency across multiple endings.</p>
+          </div>
+          <div class="feature">
+            <h3>One echo per day</h3>
+            <p>Scheduler gates pacing with a memory-flood option, while local JSON saves persist after every step.</p>
+          </div>
+          <div class="feature">
+            <h3>CLI + local browser</h3>
+            <p>Scriptable CLI for testing rules, plus a zero-dependency local web server with the prototype UI.</p>
+          </div>
+          <div class="feature">
+            <h3>Validated, tested content</h3>
+            <p>Pilot content validated by schema/tooling; deterministic core rules covered by pytest and CI.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Wireframes &amp; visual direction</h2>
+        <p class="section-sub">Mobile UI explorations from the game design document and agile plan.</p>
+        <div class="gallery">
+          <figure>
+            <img src="wireframes/01_inbox.png" alt="Inbox screen wireframe" />
+            <figcaption>Inbox — one echo per day</figcaption>
+          </figure>
+          <figure>
+            <img src="wireframes/02_map.png" alt="Map screen wireframe" />
+            <figcaption>Map — locations across the city</figcaption>
+          </figure>
+          <figure>
+            <img src="wireframes/03_ar_reveal.png" alt="AR memory reveal wireframe" />
+            <figcaption>AR reveal — with non-AR fallback</figcaption>
+          </figure>
+          <figure>
+            <img src="wireframes/04_echo_response.png" alt="Echo response screen wireframe" />
+            <figcaption>Response — comfort, confront, silence</figcaption>
+          </figure>
+          <figure>
+            <img src="wireframes/05_archive.png" alt="Archive screen wireframe" />
+            <figcaption>Archive — timeline and tokens</figcaption>
+          </figure>
+          <figure>
+            <img src="wireframes/00_overview.png" alt="Wireframe overview" />
+            <figcaption>Full flow overview</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="contributing">
+        <h2>Roadmap &amp; contributing</h2>
+        <p class="section-sub">Open source and free to play. Contributions are welcome — especially content, accessibility, and Unity/mobile work.</p>
+        <div class="grid-2">
+          <div class="card">
+            <ul class="status-list">
+              <li class="done">Design docs, wireframes, agile plan</li>
+              <li class="done">Content schema + pilot content pack</li>
+              <li class="done">Core rules: scheduler, unlocks, tone/endings, save</li>
+              <li class="done">Playable local prototype (CLI + browser)</li>
+              <li class="done">Release, CI, landing page, installable package</li>
+              <li class="todo">Unity project scaffold (Android/iOS)</li>
+              <li class="todo">GPS location adapter + map UI</li>
+              <li class="todo">AR memory reveal + non-AR fallback</li>
+              <li class="todo">Full Act I (15 echoes) vertical slice</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px; color: var(--amber);">Jump in</h3>
+            <p style="margin:0 0 10px; color: var(--muted); font-size:14px;">Starter issues are labeled <code class="inline">good first issue</code> and <code class="inline">help wanted</code>.</p>
+            <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/labels/good%20first%20issue">Browse good first issues →</a></p>
+            <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/discussions">Join Discussions →</a></p>
+            <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/blob/main/CONTRIBUTING.md">Read CONTRIBUTING.md →</a></p>
+            <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/blob/main/docs/Echoes_Agile_Implementation_Plan.md">Read the agile implementation plan →</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Echoes of Yesterday</strong> — code is <a href="https://github.com/ambujbansal/echoes/blob/main/LICENSE">MIT</a>; original narrative content, city packs, docs, and art are <a href="https://github.com/ambujbansal/echoes/blob/main/LICENSE-CONTENT">CC BY 4.0</a>.</p>
+      <p><a href="https://github.com/ambujbansal/echoes">github.com/ambujbansal/echoes</a> · <a href="https://github.com/ambujbansal/echoes/releases/latest">Releases</a> · <a href="https://github.com/ambujbansal/echoes/issues">Issues</a></p>
+    </footer>
+  </div>
+</body>
+</html>

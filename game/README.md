@@ -1,8 +1,6 @@
 # Unity Client (Planned)
 
-This folder is the placeholder for the Unity 2022 LTS + AR Foundation mobile client (iOS/Android).
-
-**Status:** planned — no Unity project has been created yet.
+**Scope:** placeholder for the planned Unity 2022 LTS + AR Foundation mobile client (iOS/Android) — no Unity project has been created yet.
 
 ## Planned layout
 

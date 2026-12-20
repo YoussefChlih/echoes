@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+import sys
 from dataclasses import asdict
 from pathlib import Path
 
@@ -11,7 +13,40 @@ class ContentError(ValueError):
     pass
 
 
-def load_city_pack(pack_dir: str | Path) -> dict:
+def resolve_pack_dir(pack_dir: str | Path | None = None) -> Path:
+    """Locate the pilot city pack across repo checkouts, editable installs, and wheels.
+
+    Resolution order when no explicit existing path is passed:
+    1. ``ECHOES_PACK`` environment variable
+    2. ``content/city-packs/pilot-city`` in the current working directory
+    3. ``content/city-packs/pilot-city`` relative to the source checkout
+    4. ``share/echoes/content/city-packs/pilot-city`` inside the Python prefix
+    """
+    if pack_dir is not None:
+        candidate = Path(pack_dir).expanduser()
+        if candidate.exists():
+            return candidate
+        legacy_default = "content/city-packs/pilot-city"
+        normalized = str(pack_dir).replace("\\", "/").rstrip("/")
+        if normalized != legacy_default:
+            return candidate
+
+    candidates: list[Path] = []
+    env_pack = os.environ.get("ECHOES_PACK")
+    if env_pack:
+        candidates.append(Path(env_pack).expanduser())
+    candidates.append(Path.cwd() / "content" / "city-packs" / "pilot-city")
+    candidates.append(Path(__file__).resolve().parents[2] / "content" / "city-packs" / "pilot-city")
+    candidates.append(Path(sys.prefix) / "share" / "echoes" / "content" / "city-packs" / "pilot-city")
+    if sys.prefix != sys.base_prefix:
+        candidates.append(Path(sys.base_prefix) / "share" / "echoes" / "content" / "city-packs" / "pilot-city")
+    for candidate in candidates:
+        if (candidate / "echoes.json").exists() and (candidate / "locations.json").exists():
+            return candidate
+    return candidates[0]
+
+
+def load_city_pack(pack_dir: str | Path | None = None) -> dict:
     pack_path = Path(pack_dir)
     echoes_path = pack_path / "echoes.json"
     locations_path = pack_path / "locations.json"

@@ -8,7 +8,7 @@ The project has a playable local prototype (Python CLI + browser) with tested, c
 
 ## Development setup
 
-> **Windows:** use `py` as shown. **macOS / Linux:** use `python3` instead of `py`.
+> **Platform note:** Windows uses `py`. On macOS or Linux, use `python3` instead of `py`.
 
 ```powershell
 git clone https://github.com/ambujbansal/echoes.git
@@ -16,6 +16,18 @@ cd echoes
 py -m pytest -q
 py tools/validate_content.py content/city-packs/pilot-city
 ```
+
+Optional editable install for the `echoes` and `echoes-serve` commands:
+
+```powershell
+py -m pip install -e .
+echoes list
+echoes-serve --port 8765
+```
+
+## Licensing of contributions
+
+By opening a pull request you agree that code and tooling contributions (for example `src/`, `tools/`, `play.py`, `serve.py`, and future Unity C# scripts) are licensed under MIT ([`LICENSE`](LICENSE)), while narrative, city-pack content, design documents, and original visual assets are licensed under CC BY 4.0 ([`LICENSE-CONTENT`](LICENSE-CONTENT)); third-party assets remain under their own licenses listed in [`ATTRIBUTION.md`](ATTRIBUTION.md).
 
 ## Guidelines
 
