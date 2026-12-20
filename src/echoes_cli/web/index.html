@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Echoes of Yesterday - Local Prototype</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel sidebar">
+      <div class="brand">
+        <div class="eyebrow">LOCAL PROTOTYPE</div>
+        <h1>Echoes of Yesterday</h1>
+        <p class="muted">An old phone. A message meant for someone else. A city that remembers.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="section-title">Inbox / Echoes</div>
+      <div id="echoList" class="echo-list"></div>
+      <div class="sidebar-actions">
+        <button class="btn ghost" id="resetBtn">Reset local save</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar panel">
+        <div>
+          <div class="eyebrow">PILOT CITY · ACT I</div>
+          <div id="screenTitle" class="screen-title">Select an echo</div>
+        </div>
+        <div class="pill" id="statusPill">Offline local build</div>
+      </header>
+
+      <section class="workspace">
+        <div class="panel phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="screen-header">
+              <span id="phoneClock">9:41</span>
+              <span class="muted">LTE ▮▮▮</span>
+            </div>
+            <div id="screenContent" class="screen-content">
+              <div class="empty">
+                <div class="eyebrow">INBOX</div>
+                <h2>No echo selected</h2>
+                <p class="muted">Choose an echo from the inbox to inspect it, unlock it, and respond.</p>
+              </div>
+            </div>
+            <nav class="screen-nav">
+              <button class="nav-btn active" data-screen="inbox">Inbox</button>
+              <button class="nav-btn" data-screen="map">Map</button>
+              <button class="nav-btn" data-screen="archive">Archive</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="panel detail">
+          <div class="section-title">Memory / Actions</div>
+          <div id="detailContent" class="detail-content muted">Select an echo to see details.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

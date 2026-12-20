@@ -54,6 +54,24 @@ py tools/validate_content.py content/city-packs/pilot-city
 py -m echoes_cli.demo
 ```
 
+### Run interactive CLI (saves to `.local/save.json`)
+
+```powershell
+$env:PYTHONPATH='src'
+py -m echoes_cli.app list
+py -m echoes_cli.app visit echo_001
+py -m echoes_cli.app respond echo_001 comfort
+```
+
+### Run local web prototype
+
+```powershell
+$env:PYTHONPATH='src'
+py -m echoes_cli.server --port 8765
+```
+
+Then open `http://127.0.0.1:8765`. The prototype uses the pilot content pack, supports visit/deduction unlocks, response choices, and local save persistence.
+
 ## Planned Unity setup (when Unity installed)
 
 1. Install Unity Hub + Unity 2022 LTS + Android Build Support.

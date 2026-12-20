@@ -36,6 +36,24 @@ $env:PYTHONPATH='src'
 py -m echoes_cli.demo
 ```
 
+## Run interactive CLI
+
+```powershell
+$env:PYTHONPATH='src'
+py -m echoes_cli.app list
+py -m echoes_cli.app visit echo_001
+py -m echoes_cli.app respond echo_001 comfort
+```
+
+## Run local web prototype
+
+```powershell
+$env:PYTHONPATH='src'
+py -m echoes_cli.server --port 8765
+```
+
+Open `http://127.0.0.1:8765` to test the pilot echo flow in a browser.
+
 ## Next (Unity)
 
 1. Install Unity Hub + Unity 2022 LTS + Android Build Support.
