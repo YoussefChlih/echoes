@@ -74,4 +74,34 @@ body {
 .kv { display:grid; grid-template-columns: 140px 1fr; gap: 8px; margin: 8px 0; }
 .toast { position: fixed; bottom: 20px; right: 20px; background: #2f3a2b; color: #e6f2df; padding: 12px 16px; border-radius: 10px; border: 1px solid #56704f; opacity: 0; transform: translateY(8px); transition: all .18s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translateY(0); }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--amber); color: #1a140d; padding: 10px 14px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 3px solid #f0c987; outline-offset: 2px; }
+.echo-item:focus-visible, .choice:focus-visible, .map-pin:focus-visible, .map-list-item:focus-visible, .nav-btn:focus-visible, .btn:focus-visible { outline: 3px solid #f0c987; outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.geo-status { font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+.map-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 6px; }
+.map-canvas { position: relative; height: 300px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(circle at 30% 20%, #2b2622, #191614 70%); overflow: hidden; }
+.map-canvas::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(214,160,74,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(214,160,74,.07) 1px, transparent 1px); background-size: 44px 44px; }
+.map-axis { position: absolute; font-size: 11px; color: var(--amber-dim); font-weight: 700; }
+.map-axis-n { top: 6px; left: 50%; transform: translateX(-50%); }
+.map-pin { position: absolute; transform: translate(-50%, -50%); background: none; border: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text); }
+.pin-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--amber); border: 2px solid #17130f; box-shadow: 0 0 0 3px rgba(214,160,74,.25); }
+.map-pin.unlocked .pin-dot { background: #f0c987; box-shadow: 0 0 0 4px rgba(240,201,135,.3); }
+.map-pin.completed .pin-dot { background: var(--ok); box-shadow: 0 0 0 3px rgba(120,170,110,.25); }
+.map-pin.locked_time .pin-dot, .map-pin.locked_paywall .pin-dot { background: #6f6458; box-shadow: none; }
+.map-pin.active .pin-dot { outline: 2px solid #fff; outline-offset: 2px; }
+.pin-label { font-size: 10px; background: rgba(20,18,16,.85); border: 1px solid var(--line); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+.map-player { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: 2px solid #0f1b24; box-shadow: 0 0 0 6px rgba(86,156,214,.18); transform: translate(-50%, -50%); }
+.map-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin: 10px 0; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 8px; }
+.legend-dot.available { background: var(--amber); }
+.legend-dot.unlocked { background: #f0c987; }
+.legend-dot.completed { background: var(--ok); }
+.legend-dot.player { background: var(--blue); }
+.map-list, .archive-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.map-list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+.map-list-item.active { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+.map-list-item:hover { border-color: var(--amber-dim); }
 @media (max-width: 1100px) { .app { grid-template-columns: 1fr; } .workspace { grid-template-columns: 1fr; } .phone-screen { width: 100%; max-width: 390px; } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
