@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- README, CONTRIBUTING, and local setup command blocks now use plain text fences so copy-pasted commands render literally without PowerShell syntax-highlighting artifacts (`py -m pip`, `echoes-serve`, `tools/validate_content.py`).
+- Added `tools/sync_status.py` and a CI check to keep the release version, pytest count, and pilot-pack totals in sync with `pyproject.toml`, `CHANGELOG.md`, pytest, and content files.
+- Added a "Play without cloning & tooling hooks" section to README and the landing page covering JSON list mode, one-command local browser launch, and custom `ECHOES_PACK` usage.
+- Refreshed the 1280x640 social preview card for v0.1.2 and the landing page; added absolute Open Graph/Twitter image metadata.
+- Added contributors/community packs notes and linked the pinned welcome issue and discussions from the landing page.
+- Removed the machine-specific clone path from `docs/LOCAL_SETUP.md` and documented `sync_status.py` in contributor setup.
+
 ## [v0.1.2] - 2026-12-20
 
 **JSON list output and contributor polish**

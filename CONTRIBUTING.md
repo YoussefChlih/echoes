@@ -10,18 +10,19 @@ The project has a playable local prototype (Python CLI + browser) with tested, c
 
 > **Platform note:** Windows uses `py`. On macOS or Linux, use `python3` instead of `py`.
 
-```powershell
+```text
 git clone https://github.com/ambujbansal/echoes.git
 cd echoes
 py -m pytest -q
 py tools/validate_content.py content/city-packs/pilot-city
+py tools/sync_status.py --check
 ```
 
 Optional editable install for the `echoes` and `echoes-serve` commands:
 
-```powershell
+```text
 py -m pip install -e .
-echoes list
+echoes list --json
 echoes-serve --port 8765
 ```
 

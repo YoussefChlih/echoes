@@ -13,7 +13,11 @@ You inherit an old phone that still receives messages from 1998 — echoes from 
 
 **Project landing page:** <https://ambujbansal.github.io/echoes/>
 
-> **Status:** playable local prototype (CLI + browser). Core game logic is tested and content-driven; Unity mobile client is the next build target.
+> **Status:** Playable local prototype (CLI + browser). Core game logic is tested and content-driven; Unity mobile client is the next build target.
+
+<!-- status:start -->
+**Current release:** [v0.1.2](https://github.com/ambujbansal/echoes/releases/tag/v0.1.2) · **Tests:** 17 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
+<!-- status:end -->
 
 ## Quickstart
 
@@ -21,7 +25,7 @@ You inherit an old phone that still receives messages from 1998 — echoes from 
 
 > **Platform note:** Windows uses `py`. On macOS or Linux, use `python3` instead of `py`.
 
-```powershell
+```text
 git clone https://github.com/ambujbansal/echoes.git
 cd echoes
 py play.py list
@@ -41,7 +45,7 @@ tokens=0 completed=0 ending=preservation
 
 Play an echo:
 
-```powershell
+```text
 py play.py open echo_001
 py play.py visit echo_001
 py play.py respond echo_001 comfort
@@ -49,7 +53,7 @@ py play.py respond echo_001 comfort
 
 Run the local browser prototype (saves progress to `.local/save.json`):
 
-```powershell
+```text
 py serve.py --port 8765
 ```
 
@@ -59,13 +63,21 @@ Then open `http://127.0.0.1:8765`.
 
 ![Echoes CLI walkthrough: visit echo_001, respond with comfort, and watch tokens, completed echoes, and ending tendency update](docs/demo_walkthrough.gif)
 
-> **Not ready to clone?** [Open the landing page](https://ambujbansal.github.io/echoes/) to inspect the wireframes and walkthrough, or launch the interactive browser prototype locally with `py serve.py --port 8765`.
+### Play without cloning & tooling hooks
+
+- **Preview in the browser:** [Open the landing page](https://ambujbansal.github.io/echoes/) to inspect the walkthrough, feature overview, wireframes, and roadmap without setting up Python.
+- **Local browser prototype:** `py serve.py --port 8765` starts the zero-dependency interactive UI; open `http://127.0.0.1:8765`.
+- **Automation & JSON:** `py play.py list --json` (or `echoes list --json` after installing) prints a single JSON object to stdout — ideal for bots, dashboards, tests, or web integrations. Entries match each echo and its live status; the sample below is abridged to one echo:
+  ```json
+  {"echoes": [{"id": "echo_001", "day_index": 1, "title": "The Broken Clock", "district": "Old Quarter", "status": "available"}], "summary": {"tokens": 0, "completed": 0, "ending": "preservation"}}
+  ```
+- **Custom city packs:** point `--pack PATH` or the `ECHOES_PACK` environment variable at a pack folder; wheels bundle the pilot pack by default. A minimal copyable pack example is tracked in [issue #11](https://github.com/ambujbansal/echoes/issues/11).
 
 ### Install as console commands (optional)
 
 From inside a clone, install the prototype as an editable package to get `echoes` and `echoes-serve` on your PATH:
 
-```powershell
+```text
 py -m pip install -e .
 echoes list
 echoes-serve --port 8765
@@ -75,13 +87,13 @@ On macOS/Linux use `python3 -m pip install -e .`. Wheels built from this repo bu
 
 ## What works now
 
-- **Playable pilot slice:** 5 sample echoes with locations, choices, and memory text.
+- **Playable pilot slice:** sample echoes with locations, choices, and memory text.
 - **Two unlock paths:** visit (GPS-radius rule in core logic, simulated in prototype) or deduction (no token).
 - **Meaningful choices:** comfort, confront, or silence is recorded and drives ending tendency.
 - **Save/resume:** local JSON save with atomic writes and versioned migration support.
 - **Two interfaces:** interactive CLI (`play.py`) and local web prototype (`serve.py`).
 - **Scriptable output:** `py play.py list --json` (or `echoes list --json`) prints echo status and summary as JSON for tooling.
-- **Automated tests:** core rules and CLI output covered by pytest (17 tests).
+- **Automated tests:** core rules and CLI output are covered by pytest and run in CI on every push.
 
 ## The game (design vision)
 
@@ -114,12 +126,13 @@ The [`game/`](game/README.md) and [`backend/`](backend/README.md) folders curren
 
 ## Development
 
-```powershell
+```text
 py -m pytest -q
 py tools/validate_content.py content/city-packs/pilot-city
+py tools/sync_status.py --check
 ```
 
-On macOS or Linux, replace `py` with `python3`. The asset generators in `tools/` need Pillow (`py -m pip install -r requirements-dev.txt`).
+On macOS or Linux, replace `py` with `python3`. The asset generators in `tools/` need Pillow (`py -m pip install -r requirements-dev.txt`). CI also runs `py tools/sync_status.py --check` so release, test, and content counts stay aligned with `CHANGELOG.md`, pytest, and the pilot pack.
 
 The Python core is intentionally deterministic and engine-agnostic so it can be ported to Unity C# for the mobile client.
 
@@ -129,9 +142,7 @@ The Python core is intentionally deterministic and engine-agnostic so it can be 
 - [x] Content schema + pilot content pack
 - [x] Core rules: scheduler, unlocks, tone/endings, save
 - [x] Playable local prototype (CLI + browser)
-- [x] v0.1.0 Playable Pilot Slice release
-- [x] v0.1.1 landing page, walkthrough GIF, and installable package
-- [x] v0.1.2 `--json` list mode (community PR #6) and contributor docs
+- [x] v0.1.x releases: pilot slice, landing page + walkthrough, installable package, community `--json` list mode ([changelog](CHANGELOG.md))
 - [ ] Unity project scaffold (Android/iOS)
 - [ ] GPS location adapter + map UI
 - [ ] AR memory reveal + non-AR fallback
@@ -142,9 +153,15 @@ The Python core is intentionally deterministic and engine-agnostic so it can be 
 Contributions are welcome — especially playtesting feedback, narrative/content ideas, accessibility, and Unity/mobile work.
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and licensing details.
-- Join [Discussions](https://github.com/ambujbansal/echoes/discussions) for roadmap conversations and questions.
+- Join [Discussions](https://github.com/ambujbansal/echoes/discussions) for roadmap conversations, playtest notes ([#10](https://github.com/ambujbansal/echoes/discussions/10)), and questions.
 - Look for issues labeled [`good first issue`](https://github.com/ambujbansal/echoes/labels/good%20first%20issue) or [`help wanted`](https://github.com/ambujbansal/echoes/labels/help%20wanted).
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+### Contributors & community packs
+
+Thanks to [@Song-d-s](https://github.com/Song-d-s) for the first merged community contribution: [`--json` output for `list`](https://github.com/ambujbansal/echoes/pull/6).
+
+Community city packs are welcome under the [remix FAQ](CONTRIBUTING.md#can-i-remix-or-publish-my-own-city-pack); a minimal copyable pack example is tracked in [issue #11](https://github.com/ambujbansal/echoes/issues/11). Contributed packs and credits will be listed here and on the landing page as they land.
 
 ## License
 

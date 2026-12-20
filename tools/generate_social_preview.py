@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -10,6 +11,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "social_preview.png"
 FONT_DIR = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+
+
+def release_version() -> str:
+    text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    match = re.search(r'(?m)^version\s*=\s*"([^"]+)"', text)
+    if not match:
+        raise SystemExit("Could not read version from pyproject.toml")
+    return match.group(1)
 
 W, H = 1280, 640
 BG_TOP = (20, 18, 16)
@@ -49,6 +58,7 @@ def rounded_phone(path: Path, height: int, radius: int = 24) -> Image.Image:
 
 
 def main() -> None:
+    version = release_version()
     canvas = Image.new("RGB", (W, H), BG_TOP)
     d = ImageDraw.Draw(canvas)
 
@@ -71,7 +81,7 @@ def main() -> None:
 
     # eyebrow
     eyebrow_font = load_font("segoeuib.ttf", 18)
-    d.text((72, 96), "OPEN-SOURCE  ·  PLAYABLE PROTOTYPE", font=eyebrow_font, fill=AMBER_DIM)
+    d.text((72, 96), f"OPEN-SOURCE  ·  PLAYABLE PROTOTYPE  ·  v{version}", font=eyebrow_font, fill=AMBER_DIM)
 
     # title
     title_font = fit_font("Echoes of Yesterday", "georgiab.ttf", 72, 600)
@@ -104,7 +114,7 @@ def main() -> None:
 
     # pills
     pill_font = load_font("seguisb.ttf", 16)
-    pills = ["Python CLI + Browser Prototype", "Unity Mobile Next"]
+    pills = ["Python CLI + Browser", "JSON list output", "Unity mobile next"]
     px, py = 72, 520
     for label in pills:
         tw = d.textlength(label, font=pill_font)
@@ -114,8 +124,8 @@ def main() -> None:
         px += w + 14
 
     # url
-    url_font = load_font("consola.ttf", 16)
-    d.text((72, 586), "github.com/ambujbansal/echoes", font=url_font, fill=AMBER_DIM)
+    url_font = load_font("consola.ttf", 15)
+    d.text((72, 588), "ambujbansal.github.io/echoes  ·  github.com/ambujbansal/echoes", font=url_font, fill=AMBER_DIM)
 
     # phones: map / inbox / AR reveal
     phones = [

@@ -23,5 +23,7 @@ jobs:
         run: python -m pytest -q
       - name: Validate pilot content
         run: python tools/validate_content.py content/city-packs/pilot-city
+      - name: Check docs status counts
+        run: python tools/sync_status.py --check
       - name: Install package and smoke-test console script
         run: python -m pip install -e . && echoes --save .local/ci_save.json list --json

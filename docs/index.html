@@ -6,8 +6,12 @@
   <title>Echoes of Yesterday — A location-based narrative mystery</title>
   <meta name="description" content="A location-based narrative mystery where your city holds someone else's memories. Playable open-source Python CLI and browser prototype; Unity mobile client next." />
   <meta property="og:title" content="Echoes of Yesterday" />
-  <meta property="og:description" content="A location-based narrative mystery where your city holds someone else's memories." />
-  <meta property="og:image" content="social_preview.png" />
+  <meta property="og:description" content="A location-based narrative mystery where your city holds someone else's memories. Playable Python CLI and browser prototype; JSON list mode and Unity mobile client roadmap." />
+  <meta property="og:url" content="https://ambujbansal.github.io/echoes/" />
+  <meta property="og:image" content="https://ambujbansal.github.io/echoes/social_preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --bg: #12100e;
@@ -180,6 +184,7 @@
       <nav>
         <a href="#quickstart">Quickstart</a>
         <a href="#walkthrough">Walkthrough</a>
+        <a href="#tooling">Tooling</a>
         <a href="#features">Features</a>
         <a href="#contributing">Contributing</a>
         <a href="https://github.com/ambujbansal/echoes">GitHub</a>
@@ -202,7 +207,7 @@
             <a class="btn" href="https://github.com/ambujbansal/echoes/releases/latest">Download release</a>
             <a class="btn" href="https://github.com/ambujbansal/echoes">View on GitHub</a>
           </div>
-          <p class="note">Python 3.10+ · no dependencies · 17 tests · Unity 2022 LTS mobile client planned</p>
+          <p class="note"><!-- status:start --> Python 3.10+ · no dependencies · 17 tests passing · 5 echoes / 5 locations · latest release <a href="https://github.com/ambujbansal/echoes/releases/tag/v0.1.2">v0.1.2</a> <!-- status:end --> · Unity 2022 LTS mobile client planned</p>
         </div>
         <div class="hero-art">
           <img src="social_preview.png" alt="Echoes of Yesterday banner with mobile wireframes" />
@@ -235,7 +240,6 @@ tokens=0 completed=0 ending=preservation</span></pre>
             <pre><span class="cmd">py -m pip install -e .</span>
 <span class="cmd">echoes list</span>
 <span class="cmd">echoes-serve --port 8765</span></pre>
-            <p class="note">Automation: <code class="inline">py play.py list --json</code> or <code class="inline">echoes list --json</code>.</p>
             <p class="note">Wheels and source archives are available on the <a href="https://github.com/ambujbansal/echoes/releases/latest">latest release</a>.</p>
           </div>
         </div>
@@ -247,13 +251,36 @@ tokens=0 completed=0 ending=preservation</span></pre>
         <img class="gif" src="demo_walkthrough.gif" alt="Animated terminal walkthrough showing echo_001 being visited, unlocked, answered with comfort, and ending tendency changing from preservation to reconciliation." />
       </section>
 
+      <section id="tooling">
+        <h2>Play without cloning &amp; tooling hooks</h2>
+        <p class="section-sub">Inspect the design right here, run the prototype in one command, or automate it with JSON output and custom city packs.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 8px; color: var(--amber);">Scripts &amp; integrations</h3>
+            <pre><span class="cmd">py play.py list --json</span>
+<span class="cmd">echoes list --json</span>
+<span class="out"># one JSON object on stdout: echoes[] + summary{tokens, completed, ending}</span></pre>
+            <p class="note">Abridged sample: <code class="inline">{"echoes":[{"id":"echo_001","day_index":1,"title":"The Broken Clock","district":"Old Quarter","status":"available"}],"summary":{"tokens":0,"completed":0,"ending":"preservation"}}</code></p>
+            <p class="note">Bring your own pack with <code class="inline">--pack PATH</code> or <code class="inline">ECHOES_PACK</code>; a minimal copyable example is tracked in <a href="https://github.com/ambujbansal/echoes/issues/11">issue #11</a>.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px; color: var(--amber);">Local browser, no install</h3>
+            <pre><span class="cmd">git clone https://github.com/ambujbansal/echoes.git</span>
+<span class="cmd">cd echoes</span>
+<span class="cmd">py serve.py --port 8765</span>
+<span class="out"># open http://127.0.0.1:8765</span></pre>
+            <p class="note">Prefer to look first? Jump to the <a href="#features">feature overview</a>, <a href="#walkthrough">17-second walkthrough</a>, or <a href="wireframes/00_overview.png">wireframe gallery</a>.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="features">
         <h2>What works today</h2>
         <p class="section-sub">Engine-agnostic rules, content-driven pilot slice, and two playable interfaces.</p>
         <div class="features">
           <div class="feature">
             <h3>Playable pilot slice</h3>
-            <p>Five sample echoes with real-world-style locations, previews, memory text, and three response tones.</p>
+            <p>Sample echoes with real-world-style locations, previews, memory text, and three response tones.</p>
           </div>
           <div class="feature">
             <h3>Two unlock paths</h3>
@@ -319,8 +346,7 @@ tokens=0 completed=0 ending=preservation</span></pre>
               <li class="done">Content schema + pilot content pack</li>
               <li class="done">Core rules: scheduler, unlocks, tone/endings, save</li>
               <li class="done">Playable local prototype (CLI + browser)</li>
-              <li class="done">v0.1.0 &amp; v0.1.1 releases, CI, Pages landing page, wheel</li>
-              <li class="done">v0.1.2: community PR #6 <code class="inline">--json</code> list mode</li>
+              <li class="done">v0.1.x releases: pilot slice, Pages + wheel, community <code class="inline">--json</code> list mode (<a href="https://github.com/ambujbansal/echoes/blob/main/CHANGELOG.md">changelog</a>)</li>
               <li class="todo">Unity project scaffold (Android/iOS)</li>
               <li class="todo">GPS location adapter + map UI</li>
               <li class="todo">AR memory reveal + non-AR fallback</li>
@@ -329,9 +355,12 @@ tokens=0 completed=0 ending=preservation</span></pre>
           </div>
           <div class="card">
             <h3 style="margin:0 0 8px; color: var(--amber);">Jump in</h3>
-            <p style="margin:0 0 10px; color: var(--muted); font-size:14px;">Starter issues are labeled <code class="inline">good first issue</code> and <code class="inline">help wanted</code>. First community PR merged: <a href="https://github.com/ambujbansal/echoes/pull/6">#6 by @Song-d-s</a> added <code class="inline">--json</code> list output.</p>
+            <p style="margin:0 0 10px; color: var(--muted); font-size:14px;">Start with the <a href="https://github.com/ambujbansal/echoes/issues/9">pinned welcome &amp; roadmap issue</a>, then pick a starter issue labeled <code class="inline">good first issue</code> or <code class="inline">help wanted</code>.</p>
+            <p style="margin:0 0 10px; color: var(--muted); font-size:14px;">First community PR merged: <a href="https://github.com/ambujbansal/echoes/pull/6">#6 by @Song-d-s</a> added <code class="inline">--json</code> list output. Community city packs are welcome too (see <a href="https://github.com/ambujbansal/echoes/issues/11">#11</a>).</p>
             <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/labels/good%20first%20issue">Browse good first issues →</a></p>
+            <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/issues/9">Pinned welcome &amp; roadmap →</a></p>
             <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/discussions/10">Read playtest notes &amp; early feedback →</a></p>
+            <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/discussions/8">Join the roadmap discussion →</a></p>
             <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/discussions">Join Discussions →</a></p>
             <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/blob/main/CONTRIBUTING.md">Read CONTRIBUTING.md →</a></p>
             <p style="margin:0 0 10px;"><a href="https://github.com/ambujbansal/echoes/blob/main/docs/Echoes_Agile_Implementation_Plan.md">Read the agile implementation plan →</a></p>
