@@ -207,7 +207,7 @@
             <a class="btn" href="https://github.com/ambujbansal/echoes/releases/latest">Download release</a>
             <a class="btn" href="https://github.com/ambujbansal/echoes">View on GitHub</a>
           </div>
-          <p class="note"><!-- status:start --> Python 3.10+ · no dependencies · 17 tests passing · 5 echoes / 5 locations · latest release <a href="https://github.com/ambujbansal/echoes/releases/tag/v0.1.2">v0.1.2</a> <!-- status:end --> · Unity 2022 LTS mobile client planned</p>
+          <p class="note"><!-- status:start --> Python 3.10+ · no dependencies · 23 tests passing · 5 echoes / 5 locations · latest release <a href="https://github.com/ambujbansal/echoes/releases/tag/v0.2.0">v0.2.0</a> <!-- status:end --> · Unity 2022 LTS mobile client planned</p>
         </div>
         <div class="hero-art">
           <img src="social_preview.png" alt="Echoes of Yesterday banner with mobile wireframes" />
@@ -236,6 +236,7 @@ tokens=0 completed=0 ending=preservation</span></pre>
             <h3 style="margin:0 0 8px; color: var(--amber);">Browser prototype</h3>
             <pre><span class="cmd">py serve.py --port 8765</span>
 <span class="out"># open http://127.0.0.1:8765</span></pre>
+            <p class="note">Open the <strong>Map</strong> tab for a schematic city map: browser geolocation with accuracy and distance, keyboard-friendly location list, and a demo-visit fallback if permission is denied.</p>
             <h3 style="margin:18px 0 8px; color: var(--amber);">Install as commands</h3>
             <pre><span class="cmd">py -m pip install -e .</span>
 <span class="cmd">echoes list</span>
@@ -296,7 +297,7 @@ tokens=0 completed=0 ending=preservation</span></pre>
           </div>
           <div class="feature">
             <h3>CLI + local browser</h3>
-            <p>Scriptable CLI for testing rules, plus a zero-dependency local web server with the prototype UI.</p>
+            <p>Scriptable CLI plus a zero-dependency browser prototype with a location map, geolocation lookup, and keyboard/status accessibility.</p>
           </div>
           <div class="feature">
             <h3>Validated, tested content</h3>
@@ -347,8 +348,9 @@ tokens=0 completed=0 ending=preservation</span></pre>
               <li class="done">Core rules: scheduler, unlocks, tone/endings, save</li>
               <li class="done">Playable local prototype (CLI + browser)</li>
               <li class="done">v0.1.x releases: pilot slice, Pages + wheel, community <code class="inline">--json</code> list mode (<a href="https://github.com/ambujbansal/echoes/blob/main/CHANGELOG.md">changelog</a>)</li>
+              <li class="done">Browser map + geolocation with accessible fallback (Phase 2)</li>
               <li class="todo">Unity project scaffold (Android/iOS)</li>
-              <li class="todo">GPS location adapter + map UI</li>
+              <li class="todo">Native GPS location adapter + map UI</li>
               <li class="todo">AR memory reveal + non-AR fallback</li>
               <li class="todo">Full Act I (15 echoes) vertical slice</li>
             </ul>

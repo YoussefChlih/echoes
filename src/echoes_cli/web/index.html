@@ -4,36 +4,37 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Echoes of Yesterday - Local Prototype</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141210'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23d6a04a'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="app">
-    <aside class="panel sidebar">
+    <aside class="panel sidebar" aria-label="Echo inbox">
       <div class="brand">
         <div class="eyebrow">LOCAL PROTOTYPE</div>
         <h1>Echoes of Yesterday</h1>
         <p class="muted">An old phone. A message meant for someone else. A city that remembers.</p>
       </div>
       <div class="stats" id="stats"></div>
-      <div class="section-title">Inbox / Echoes</div>
-      <div id="echoList" class="echo-list"></div>
+      <h2 class="section-title" id="echoListHeading">Inbox / Echoes</h2>
+      <div id="echoList" class="echo-list" role="group" aria-labelledby="echoListHeading"></div>
       <div class="sidebar-actions">
-        <button class="btn ghost" id="resetBtn">Reset local save</button>
+        <button type="button" class="btn ghost" id="resetBtn">Reset local save</button>
       </div>
     </aside>
 
-    <main class="main">
+    <main class="main" id="main">
       <header class="topbar panel">
         <div>
           <div class="eyebrow">PILOT CITY · ACT I</div>
-          <div id="screenTitle" class="screen-title">Select an echo</div>
+          <div id="screenTitle" class="screen-title" tabindex="-1">Select an echo</div>
         </div>
         <div class="pill" id="statusPill">Offline local build</div>
       </header>
 
-      <section class="workspace">
+      <section class="workspace" aria-label="Prototype workspace">
         <div class="panel phone">
-          <div class="phone-notch"></div>
           <div class="phone-screen">
             <div class="screen-header">
               <span id="phoneClock">9:41</span>
@@ -46,16 +47,16 @@
                 <p class="muted">Choose an echo from the inbox to inspect it, unlock it, and respond.</p>
               </div>
             </div>
-            <nav class="screen-nav">
-              <button class="nav-btn active" data-screen="inbox">Inbox</button>
-              <button class="nav-btn" data-screen="map">Map</button>
-              <button class="nav-btn" data-screen="archive">Archive</button>
+            <nav class="screen-nav" aria-label="Prototype screens">
+              <button type="button" class="nav-btn active" data-screen="inbox" aria-pressed="true">Inbox</button>
+              <button type="button" class="nav-btn" data-screen="map" aria-pressed="false">Map</button>
+              <button type="button" class="nav-btn" data-screen="archive" aria-pressed="false">Archive</button>
             </nav>
           </div>
         </div>
 
-        <div class="panel detail">
-          <div class="section-title">Memory / Actions</div>
+        <div class="panel detail" aria-label="Memory and actions">
+          <h2 class="section-title">Memory / Actions</h2>
           <div id="detailContent" class="detail-content muted">Select an echo to see details.</div>
         </div>
       </section>

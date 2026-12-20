@@ -15,7 +15,8 @@
 - [x] Public repo with README, roadmap, changelog, and contribution guide
 - [x] GitHub Actions CI: pytest, content validation, docs status check, package smoke test
 - [x] Issue/PR templates, Code of Conduct, security policy, and attribution notes
-- [x] GitHub Releases `v0.1.0`, `v0.1.1`, `v0.1.2` with wheel asset on `v0.1.2`
+- [x] GitHub Releases `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.2.0` with wheel assets on `v0.1.2` and `v0.2.0`
+- [x] Phase 2 browser location loop: schematic map, on-demand browser geolocation, accessible pins/list, server-side proximity enforcement (`docs/Phase_2_Location_Loop_Plan.md`)
 - [x] GitHub Pages landing page at <https://ambujbansal.github.io/echoes/> (served from `/docs`)
 - [x] Discussions enabled, welcome/roadmap/playtest threads, and pinned welcome issue #9
 - [x] Starter issues labeled `good first issue` / `help wanted`, including custom `ECHOES_PACK` example (#11)

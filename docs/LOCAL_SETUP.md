@@ -52,7 +52,7 @@ echoes-serve --port 8765
 py serve.py --port 8765
 ```
 
-Open `http://127.0.0.1:8765` to test the pilot echo flow in a browser.
+Open `http://127.0.0.1:8765` to test the pilot echo flow in a browser. Use the **Map** tab to request browser geolocation, compare your distance with each echo's 40 m radius, and unlock with GPS or the demo-visit fallback.
 
 ## Run without launchers (module form)
 

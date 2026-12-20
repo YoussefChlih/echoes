@@ -32,6 +32,22 @@ def _bytes(handler: BaseHTTPRequestHandler, status: int, body: bytes, content_ty
     handler.wfile.write(body)
 
 
+def _location_views(session: GameSession) -> list[dict]:
+    locations = []
+    for loc in session.locations.values():
+        linked = [echo for echo in session.echoes if echo.location_id == loc.id]
+        locations.append({
+            "id": loc.id,
+            "name": loc.name,
+            "lat": loc.lat,
+            "lng": loc.lng,
+            "radius_m": loc.radius_m,
+            "district": linked[0].district if linked else "",
+            "echo_ids": [echo.id for echo in linked],
+        })
+    return locations
+
+
 def build_handler(pack_dir: str | None, save_path: str):
     pack = load_city_pack(resolve_pack_dir(pack_dir))
     errors = validate_pack(pack)
@@ -72,6 +88,8 @@ def build_handler(pack_dir: str | None, save_path: str):
                 return
             if parsed.path == "/api/health":
                 return _json(self, 200, {"ok": True})
+            if parsed.path == "/api/locations":
+                return _json(self, 200, {"locations": _location_views(session)})
             if parsed.path == "/api/state":
                 now = datetime.now().astimezone()
                 views = []
@@ -89,6 +107,7 @@ def build_handler(pack_dir: str | None, save_path: str):
                 ending = session.ending_summary()
                 return _json(self, 200, {
                     "echoes": views,
+                    "locations": _location_views(session),
                     "state": {
                         "tokens": len(session.state.tokens),
                         "completed": len(session.state.completed_echoes),
@@ -126,11 +145,24 @@ def build_handler(pack_dir: str | None, save_path: str):
                     echo_id = body["echo_id"]
                     echo = session.get_echo(echo_id)
                     loc = session.get_location_for_echo(echo)
-                    lat = float(body.get("lat", loc.lat))
-                    lng = float(body.get("lng", loc.lng))
+                    if "lat" in body and "lng" in body:
+                        lat = float(body["lat"])
+                        lng = float(body["lng"])
+                        demo = False
+                    elif body.get("demo") is True:
+                        lat, lng = loc.lat, loc.lng
+                        demo = True
+                    else:
+                        return _json(self, 400, {"error": "lat/lng required unless demo=true"})
                     dist = session.unlock_visit(echo_id, player_lat=lat, player_lng=lng)
                     save_state(session.state, save)
-                    return _json(self, 200, {"ok": True, "distance_m": dist, "mode": "visit"})
+                    return _json(self, 200, {
+                        "ok": True,
+                        "distance_m": dist,
+                        "radius_m": loc.radius_m,
+                        "mode": "visit",
+                        "demo": demo,
+                    })
                 if parsed.path == "/api/unlock/deduction":
                     body = self._read_json()
                     echo_id = body["echo_id"]

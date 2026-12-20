@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-20
+
+**Location-first browser map, geolocation, and accessibility**
+
+### Added
+
+- Phase 2 location loop in the local browser prototype:
+  - `/api/state` now includes map-ready locations (coordinates, radius, linked echoes) and `/api/locations` lists them.
+  - **Map** tab renders a schematic city map from pack coordinates with keyboard-accessible pins, a text location list, accuracy readout, and player marker.
+  - **Use my location** / **Unlock with my GPS** request browser geolocation on demand with a timeout and plain-language permission/accuracy errors; demo visit remains available as a fallback.
+  - Server-side visit unlock now requires real `lat`/`lng` or an explicit `demo: true` flag instead of silently using the location's own coordinates.
+  - Accessibility: skip link, visible focus rings, `aria-pressed` screen nav, arrow-key echo list, `aria-live` toast, and semantic landmarks.
+  - `tests/test_server.py` covers map payloads, far/near proximity checks, visit -> respond persistence, demo gating, and static accessibility hooks.
+- `docs/Phase_2_Location_Loop_Plan.md`: scope, acceptance criteria, risks, and test plan for this phase.
+
 ### Changed
 
 - README, CONTRIBUTING, and local setup command blocks now use plain text fences so copy-pasted commands render literally without PowerShell syntax-highlighting artifacts (`py -m pip`, `echoes-serve`, `tools/validate_content.py`).
@@ -73,7 +88,8 @@ First public prototype release: a playable local slice of *Echoes of Yesterday*.
 - GitHub Actions CI for tests and content validation.
 - Project docs: GDD, project brief, agile implementation plan, wireframes, and a 1280x640 social preview.
 
-[Unreleased]: https://github.com/ambujbansal/echoes/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/ambujbansal/echoes/compare/v0.2.0...HEAD
+[v0.2.0]: https://github.com/ambujbansal/echoes/compare/v0.1.2...v0.2.0
 [v0.1.2]: https://github.com/ambujbansal/echoes/releases/tag/v0.1.2
 [v0.1.1]: https://github.com/ambujbansal/echoes/releases/tag/v0.1.1
 [v0.1.0]: https://github.com/ambujbansal/echoes/releases/tag/v0.1.0

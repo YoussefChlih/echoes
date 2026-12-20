@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "echoes-core"
-version = "0.1.2"
+version = "0.2.0"
 description = "Reference domain logic and local CLI/web prototype for Echoes of Yesterday"
 readme = "README.md"
 requires-python = ">=3.10"
