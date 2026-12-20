@@ -28,7 +28,30 @@ def _load_session(pack_dir: str | None, save_path: str) -> tuple[GameSession, Pa
 def cmd_list(args) -> int:
     session, _ = _load_session(args.pack, args.save)
     now = _now()
-    for view in session.list_echo_views(now):
+    views = session.list_echo_views(now)
+    ending = session.ending_summary()
+    if getattr(args, "json", False):
+        payload = {
+            "echoes": [
+                {
+                    "id": view.echo.id,
+                    "day_index": view.echo.day_index,
+                    "title": view.echo.title,
+                    "district": view.echo.district,
+                    "status": view.status,
+                }
+                for view in views
+            ],
+            "summary": {
+                "tokens": len(session.state.tokens),
+                "completed": len(session.state.completed_echoes),
+                "ending": ending.ending_id,
+            },
+        }
+        print(json.dumps(payload, ensure_ascii=False))
+        return 0
+
+    for view in views:
         e = view.echo
         marker = {
             "completed": "[x]",
@@ -38,7 +61,6 @@ def cmd_list(args) -> int:
             "locked_paywall": "[$]",
         }[view.status]
         print(f"{marker} {e.day_index:02d} {e.id} - {e.title} ({view.status})")
-    ending = session.ending_summary()
     print("---")
     print(f"tokens={len(session.state.tokens)} completed={len(session.state.completed_echoes)} ending={ending.ending_id}")
     return 0
@@ -100,13 +122,14 @@ def cmd_reset(args) -> int:
     return 0
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Echoes of Yesterday local CLI")
     p.add_argument("--pack", default=None, help="City pack directory (defaults to the bundled pilot pack)")
     p.add_argument("--save", default=".local/save.json")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("list", help="List echoes and status")
+    s.add_argument("--json", action="store_true", help="Output JSON instead of text")
     s.set_defaults(func=cmd_list)
 
     s = sub.add_parser("open", help="Show echo details")
@@ -129,7 +152,7 @@ def main() -> int:
     s = sub.add_parser("reset", help="Delete local save")
     s.set_defaults(func=cmd_reset)
 
-    args = p.parse_args()
+    args = p.parse_args(argv)
     return args.func(args)
 
 
