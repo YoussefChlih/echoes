@@ -1,0 +1,7 @@
+[
+  {"id": "loc_clock_tower", "name": "Broken Clock Tower", "lat": 47.6062, "lng": -122.3321, "radius_m": 40},
+  {"id": "loc_cinema", "name": "Old Cinema", "lat": 47.6070, "lng": -122.3310, "radius_m": 40},
+  {"id": "loc_bridge", "name": "River Bridge", "lat": 47.6078, "lng": -122.3300, "radius_m": 40},
+  {"id": "loc_station", "name": "Abandoned Station", "lat": 47.6085, "lng": -122.3290, "radius_m": 40},
+  {"id": "loc_park", "name": "Memorial Park", "lat": 47.6092, "lng": -122.3280, "radius_m": 40}
+]

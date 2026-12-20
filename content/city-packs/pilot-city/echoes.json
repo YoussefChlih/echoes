@@ -1,0 +1,82 @@
+[
+  {
+    "id": "echo_001",
+    "day_index": 1,
+    "act": 1,
+    "district": "Old Quarter",
+    "location_id": "loc_clock_tower",
+    "title": "The Broken Clock",
+    "preview": "If you hear this, you made it to the tower.",
+    "full_memory": "Mara waited by the clock until the lights went out. The full memory reveals a second shadow across the square.",
+    "standard_memory": "Mara waited by the clock until the lights went out.",
+    "choices": [
+      {"id": "c1_comfort", "tone": "comfort", "text": "I hear you. You weren't alone there.", "flags": ["act1_soft"]},
+      {"id": "c1_confront", "tone": "confront", "text": "Who were they? Tell me what happened.", "flags": ["act1_probe"]},
+      {"id": "c1_silence", "tone": "silence", "text": "Keep the message. Say nothing.", "flags": ["act1_withhold"]}
+    ]
+  },
+  {
+    "id": "echo_002",
+    "day_index": 2,
+    "act": 1,
+    "district": "Old Quarter",
+    "location_id": "loc_cinema",
+    "title": "Cinema Lights",
+    "preview": "We promised we would come back when the lights were on.",
+    "full_memory": "The cinema marquee flickers. A torn ticket in Mara's hand matches Tomas's old notebook.",
+    "standard_memory": "The cinema marquee flickers in the rain.",
+    "choices": [
+      {"id": "c2_comfort", "tone": "comfort", "text": "You kept the promise in your own way.", "flags": []},
+      {"id": "c2_confront", "tone": "confront", "text": "Why did Tomas never mention this place?", "flags": []},
+      {"id": "c2_silence", "tone": "silence", "text": "Let the projector run in silence.", "flags": []}
+    ]
+  },
+  {
+    "id": "echo_003",
+    "day_index": 3,
+    "act": 1,
+    "district": "Riverwalk",
+    "location_id": "loc_bridge",
+    "title": "Bridge Steps",
+    "preview": "The river keeps what we forget.",
+    "full_memory": "Under the bridge, Mara hides a note in a crack in the stone. The note is addressed to Tomas.",
+    "standard_memory": "Under the bridge, Mara pauses and looks over her shoulder.",
+    "choices": [
+      {"id": "c3_comfort", "tone": "comfort", "text": "Whatever you hid, it mattered.", "flags": []},
+      {"id": "c3_confront", "tone": "confront", "text": "What were you hiding from?", "flags": []},
+      {"id": "c3_silence", "tone": "silence", "text": "Listen to the water and move on.", "flags": []}
+    ]
+  },
+  {
+    "id": "echo_004",
+    "day_index": 4,
+    "act": 1,
+    "district": "Riverwalk",
+    "location_id": "loc_station",
+    "title": "The Last Train",
+    "preview": "I bought two tickets, but I only used mine.",
+    "full_memory": "Mara holds two tickets. One has Tomas's name scribbled and crossed out.",
+    "standard_memory": "Mara holds two tickets at the empty platform.",
+    "choices": [
+      {"id": "c4_comfort", "tone": "comfort", "text": "Leaving wasn't the same as giving up.", "flags": []},
+      {"id": "c4_confront", "tone": "confront", "text": "Why didn't Tomas go with you?", "flags": []},
+      {"id": "c4_silence", "tone": "silence", "text": "Pocket the ticket and say nothing.", "flags": []}
+    ]
+  },
+  {
+    "id": "echo_005",
+    "day_index": 5,
+    "act": 1,
+    "district": "Memorial",
+    "location_id": "loc_park",
+    "title": "The Bench",
+    "preview": "If I disappear, start here.",
+    "full_memory": "Mara carves a small mark under the bench. It's a map key matching the route on the phone.",
+    "standard_memory": "Mara sits on the bench and looks at the path ahead.",
+    "choices": [
+      {"id": "c5_comfort", "tone": "comfort", "text": "I'll follow it carefully.", "flags": ["act1_complete_care"]},
+      {"id": "c5_confront", "tone": "confront", "text": "I'm going to find out what happened.", "flags": ["act1_complete_truth"]},
+      {"id": "c5_silence", "tone": "silence", "text": "I'll keep this to myself for now.", "flags": ["act1_complete_silence"]}
+    ]
+  }
+]
