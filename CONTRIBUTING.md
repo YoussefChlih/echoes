@@ -4,12 +4,14 @@ Thanks for your interest in Echoes of Yesterday.
 
 ## Current status
 
-The project is in local planning/scaffold stage. The initial reference core is in Python for quick local testing; gameplay will be ported to Unity (C#) for mobile builds.
+The project has a playable local prototype (Python CLI + browser) with tested, content-driven core rules. The mobile client will be built in Unity (C#); the Python core is the reference implementation.
 
 ## Development setup
 
+> **Windows:** use `py` as shown. **macOS / Linux:** use `python3` instead of `py`.
+
 ```powershell
-git clone <repo-url>
+git clone https://github.com/ambujbansal/echoes.git
 cd echoes
 py -m pytest -q
 py tools/validate_content.py content/city-packs/pilot-city
