@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.1.2] - 2026-12-20
+
+**JSON list output and contributor polish**
+
+### Added
+
+- `--json` output mode for `play.py list` and `echoes list` (community contribution by [@Song-d-s](https://github.com/Song-d-s) in PR #6, closes #1): stdout-only JSON with `echoes` (`id`, `day_index`, `title`, `district`, `status`) and `summary` (`tokens`, `completed`, `ending`), plus CLI tests.
+- README "Not ready to clone?" callout linking the GitHub Pages landing page under the walkthrough.
+- Custom city-pack remix FAQ in `CONTRIBUTING.md` clarifying MIT code vs. CC BY 4.0 narrative/city packs.
+- Starter issue for a minimal `ECHOES_PACK` example and a public playtest-notes discussion.
+
+### Changed
+
+- Roadmap updated with explicit v0.1.0, v0.1.1, and v0.1.2 milestones; landing page test count and community credit refreshed.
+- Repo homepage, discussions, and release notes synced with the merged community PR.
+
+### Community & playtest takeaways
+
+- **First external PR merged:** @Song-d-s's fork added `--json` output requested in issue #1.
+- **No-clone preview matters:** the Pages landing page and walkthrough GIF answer "what is this?" before setup.
+- **Scriptability was the top ask:** structured `list` output came directly from contributor feedback.
+- **Pacing needs test guidance:** one-echo-per-day is intentional; document `reset` and memory-flood testing for playtesters.
+- Full notes: [Playtest notes from the 5-echo pilot slice](https://github.com/ambujbansal/echoes/discussions/10).
+
 ## [v0.1.1] - 2026-12-20
 
 **Docs, landing page, and installable package**
@@ -38,6 +62,7 @@ First public prototype release: a playable local slice of *Echoes of Yesterday*.
 - GitHub Actions CI for tests and content validation.
 - Project docs: GDD, project brief, agile implementation plan, wireframes, and a 1280x640 social preview.
 
-[Unreleased]: https://github.com/ambujbansal/echoes/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/ambujbansal/echoes/compare/v0.1.2...HEAD
+[v0.1.2]: https://github.com/ambujbansal/echoes/releases/tag/v0.1.2
 [v0.1.1]: https://github.com/ambujbansal/echoes/releases/tag/v0.1.1
 [v0.1.0]: https://github.com/ambujbansal/echoes/releases/tag/v0.1.0

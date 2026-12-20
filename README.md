@@ -1,4 +1,4 @@
-﻿# Echoes of Yesterday
+# Echoes of Yesterday
 
 **A location-based narrative mystery where your city holds someone else's memories.**
 
@@ -59,6 +59,8 @@ Then open `http://127.0.0.1:8765`.
 
 ![Echoes CLI walkthrough: visit echo_001, respond with comfort, and watch tokens, completed echoes, and ending tendency update](docs/demo_walkthrough.gif)
 
+> **Not ready to clone?** [Open the landing page](https://ambujbansal.github.io/echoes/) to inspect the wireframes and walkthrough, or launch the interactive browser prototype locally with `py serve.py --port 8765`.
+
 ### Install as console commands (optional)
 
 From inside a clone, install the prototype as an editable package to get `echoes` and `echoes-serve` on your PATH:
@@ -78,7 +80,8 @@ On macOS/Linux use `python3 -m pip install -e .`. Wheels built from this repo bu
 - **Meaningful choices:** comfort, confront, or silence is recorded and drives ending tendency.
 - **Save/resume:** local JSON save with atomic writes and versioned migration support.
 - **Two interfaces:** interactive CLI (`play.py`) and local web prototype (`serve.py`).
-- **Automated tests:** core rules covered by pytest (13 tests).
+- **Scriptable output:** `py play.py list --json` (or `echoes list --json`) prints echo status and summary as JSON for tooling.
+- **Automated tests:** core rules and CLI output covered by pytest (17 tests).
 
 ## The game (design vision)
 
@@ -126,7 +129,9 @@ The Python core is intentionally deterministic and engine-agnostic so it can be 
 - [x] Content schema + pilot content pack
 - [x] Core rules: scheduler, unlocks, tone/endings, save
 - [x] Playable local prototype (CLI + browser)
-- [x] v0.1.0 release, CI, landing page, and installable package
+- [x] v0.1.0 Playable Pilot Slice release
+- [x] v0.1.1 landing page, walkthrough GIF, and installable package
+- [x] v0.1.2 `--json` list mode (community PR #6) and contributor docs
 - [ ] Unity project scaffold (Android/iOS)
 - [ ] GPS location adapter + map UI
 - [ ] AR memory reveal + non-AR fallback
@@ -146,5 +151,6 @@ Contributions are welcome — especially playtesting feedback, narrative/content
 - Code and tooling: [MIT](LICENSE)
 - Original narrative content, city packs, design docs, and art: [CC BY 4.0](LICENSE-CONTENT)
 - Third-party attributions: [ATTRIBUTION.md](ATTRIBUTION.md)
+- Remixing or publishing a city pack? See the [custom pack & remix FAQ](CONTRIBUTING.md#can-i-remix-or-publish-my-own-city-pack).
 
 By opening a pull request you agree your contribution is licensed under this same split (see [CONTRIBUTING.md](CONTRIBUTING.md#licensing-of-contributions)).

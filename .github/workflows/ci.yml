@@ -24,4 +24,4 @@ jobs:
       - name: Validate pilot content
         run: python tools/validate_content.py content/city-packs/pilot-city
       - name: Install package and smoke-test console script
-        run: python -m pip install -e . && echoes --save .local/ci_save.json list
+        run: python -m pip install -e . && echoes --save .local/ci_save.json list --json
